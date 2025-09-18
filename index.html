@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Internal FAQ System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>Categories</h2>
+      <ul id="category-list"></ul>
+      <div class="add-category">
+        <input type="text" id="new-category" placeholder="New category">
+        <button onclick="addCategory()">Add</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <h1 id="category-title">FAQs</h1>
+      <div class="search-bar">
+        <input type="text" id="search" placeholder="Search FAQs..." oninput="renderFaqs()">
+      </div>
+      <div id="faq-list"></div>
+    </main>
+
+    <!-- Admin Panel -->
+    <aside class="admin-panel">
+      <h2>Admin Access</h2>
+      <input type="password" id="admin-pin" placeholder="Enter PIN">
+      <button onclick="unlockAdmin()">Unlock</button>
+      <div id="admin-panel" class="hidden">
+        <h3>Add FAQ</h3>
+        <input type="text" id="new-question" placeholder="Question">
+        <textarea id="new-answer" placeholder="Answer"></textarea>
+        <button onclick="addFaq()">Add FAQ</button>
+
+        <h3>Manage Categories</h3>
+        <button onclick="deleteCategory()">Delete Current Category  </button>
+
+        <button onclick="lockAdmin()" class="back-btn">Back</button>
+
+      </div>
+    </aside>
+  </div>
+
+  <!-- Dark Mode Toggle -->
+  <button class="dark-toggle" onclick="toggleDarkMode()">🌙 Toggle Dark Mode</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
